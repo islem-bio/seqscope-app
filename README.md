@@ -184,23 +184,27 @@ Rscript data-raw/validate_orfs.R data/examples/sars2.fasta data-raw/cds_sars2.fa
 - Le rapport HTML nécessite Pandoc.
 - Les statistiques ORFs/RSCU sont plus pertinentes avec `nested = FALSE` (un ORF par stop).
 
-## Déploiement
+## Déploiement public (Posit Connect Cloud)
 
-L'exécution **locale** est la référence (aucune dépendance réseau, exemples embarqués) :
+SeqScope peut être publié gratuitement en ligne depuis le dépôt public GitHub, sans serveur à installer :
 
-```r
-shiny::runApp(launch.browser = TRUE)
-```
+1. Se connecter à https://connect.posit.cloud/ avec GitHub.
+2. Cliquer **Publish**, autoriser l'application GitHub **Posit Connect Cloud** sur `islem-bio/seqscope-app`.
+3. Choisir **Shiny** → dépôt `islem-bio/seqscope-app` → branche `main` → fichier principal `app.R`.
+4. Activer **Automatically publish on push** (recommandé), puis **Publish**.
 
-**shinyapps.io** (option) :
+Les dépendances sont installées automatiquement depuis `renv.lock` (R 4.5.3, Bioconductor 3.22) ; les cinq génomes d'exemple sont embarqués, donc l'application fonctionne sans accès externe. L'URL publique obtenue est partageable par simple lien.
 
-```r
-options(repos = BiocManager::repositories())
-rsconnect::deployApp()
-# Vérifier la limite de mémoire de l'offre avec E. coli (pic mesuré ≈ 0,17 Go).
-```
+Notes pour l'offre gratuite :
+- Partage public uniquement depuis un dépôt public, avec badge « Powered by Connect Cloud » ; crédits d'usage mensuels calculés sur CPU + RAM.
+- Configurer **1 CPU / 1 à 2 Go de RAM** (pic mesuré ≈ 0,17 Go sur *E. coli*, 4,6 Mpb).
+- `data/uploads/` peut être en lecture seule sur l'hébergeur : l'analyse reste fonctionnelle, seul l'ajout à la liste « Local : ... » est ignoré (aucun fichier de visiteur n'est conservé ni partagé).
 
-**Docker** (option) : image `rocker/shiny` + `renv::restore()` + `shiny::runApp()`.
+### Alternatives
+
+**shinyapps.io** (gratuit : 5 applications, 25 heures actives/mois) : installer `rsconnect`, configurer le compte puis `rsconnect::deployApp()` (avec `options(repos = BiocManager::repositories())`).
+
+**Docker** : image `rocker/shiny` + `renv::restore()` + `shiny::runApp()`.
 
 ## Références
 
