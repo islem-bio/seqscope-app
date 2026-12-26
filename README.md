@@ -12,7 +12,7 @@ Construite sur `Biostrings` et `seqinr`, avec `renv` pour la reproductibilité e
 
 ## Prérequis
 
-- **R ≥ 4.3** (version verrouillée dans `renv.lock` : R 4.5.3, Bioconductor 3.22)
+- **R ≥ 4.3** (version verrouillée dans `renv.lock` : R 4.5.3, Bioconductor 3.23)
 - Un navigateur web récent (Chrome, Firefox…)
 - Sur Ubuntu/Debian, pour compiler certaines dépendances :
 
@@ -193,7 +193,7 @@ SeqScope peut être publié gratuitement en ligne depuis le dépôt public GitHu
 3. Choisir **Shiny** → dépôt `islem-bio/seqscope-app` → branche `main` → fichier principal `app.R`.
 4. Activer **Automatically publish on push** (recommandé), puis **Publish**.
 
-Les dépendances sont installées automatiquement depuis `renv.lock` (R 4.5.3, Bioconductor 3.22) ; les cinq génomes d'exemple sont embarqués, donc l'application fonctionne sans accès externe. L'URL publique obtenue est partageable par simple lien.
+Les dépendances sont installées automatiquement depuis `renv.lock` (R 4.5.3, Bioconductor 3.23) ; les cinq génomes d'exemple sont embarqués, donc l'application fonctionne sans accès externe. L'URL publique obtenue est partageable par simple lien.
 
 Notes pour l'offre gratuite :
 - Partage public uniquement depuis un dépôt public, avec badge « Powered by Connect Cloud » ; crédits d'usage mensuels calculés sur CPU + RAM.
