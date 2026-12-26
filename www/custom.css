@@ -1,0 +1,108 @@
+/* Ajustements visuels de l'interface SeqScope. */
+
+body {
+  font-size: 0.95rem;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+/* Espacement vertical entre cartes empilées dans un onglet (les grilles
+   layout_columns gèrent déjà leurs propres gouttières). */
+.tab-pane > .card,
+.tab-pane > .bslib-card,
+.tab-pane > .tabbable,
+.tab-pane > .shiny-html-output {
+  margin-bottom: 1rem;
+}
+
+/* Sorties texte (séquences, protéines, sessionInfo) : police fixe,
+   défilement horizontal et vertical limité. */
+.shiny-text-output {
+  white-space: pre;
+  overflow-x: auto;
+  max-height: 340px;
+  overflow-y: auto;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #343a40;
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+/* En-têtes d'accordéon : même aspect que les en-têtes de carte. */
+.accordion-button {
+  background-color: #fff;
+  font-weight: 600;
+  color: #212529;
+  box-shadow: none;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #f8f9fa;
+  color: #0072B2;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: rgba(0, 0, 0, 0.125);
+}
+
+/* Blocs des six cadres de lecture, défilement limité. */
+.frames-scroll {
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.frame-block {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.frame-block:last-child {
+  border-bottom: none;
+}
+
+.frame-title {
+  font-weight: 700;
+  color: #0072B2;
+  margin-bottom: 0.25rem;
+}
+
+.frame-seq {
+  display: block;
+  white-space: normal;
+  word-break: break-all;
+  line-height: 1.45;
+  font-size: 0.8rem;
+  color: #343a40;
+}
+
+/* Graphiques interactifs : marges homogènes et barre d'outils discrète. */
+.plotly {
+  width: 100% !important;
+}
+
+.js-plotly-plot .plotly .modebar {
+  opacity: 0.35;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.js-plotly-plot:hover .plotly .modebar {
+  opacity: 0.9;
+}
+
+/* Valeurs du tableau de bord : chiffres plus lisibles. */
+.value-box .value-box-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Infobulles pédagogiques. */
+.tooltip-inner {
+  max-width: 320px;
+  text-align: left;
+}

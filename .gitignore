@@ -1,0 +1,45 @@
+# R / RStudio / Positron
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Rapp.history
+*.Rproj
+
+# renv (garder renv.lock et renv/activate.R si présents)
+renv/library/
+renv/staging/
+renv/local/
+renv/python/
+
+# Artefacts de tests, docs et exports locaux
+*.knit.md
+*.utf8.md
+*_files/
+*_cache/
+tests/testthat/_snaps/
+*.png
+*.html
+!report/*.Rmd
+
+# Fichiers FASTA déposés par l'utilisateur (jamais publiés)
+data/uploads/*
+!data/uploads/.gitignore
+
+# Déploiement et credentials locaux
+rsconnect/
+.httr-oauth
+
+# Artefacts R complémentaires
+*.rds
+*.Rds
+*.tar.gz
+.Rcheck/
+
+# Fichiers temporaires et OS
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+*~
