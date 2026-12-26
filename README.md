@@ -1,50 +1,65 @@
 # SeqScope
 
-Application web R/Shiny d'analyse de séquences ADN : composition et GC %, transcription
-et traduction sur six cadres, détection d'ORFs, digestion par enzymes de restriction,
-recherche de motifs (IUPAC ou regex), usage des codons, export CSV / FASTA / PNG et
-rapport HTML. Les graphiques sont interactifs (plotly) et l'interface est en français.
+> Analyse de séquences ADN en R/Shiny : GC, ORFs, restriction, motifs et exports interactifs.
+
+**SeqScope** est une application web R/Shiny, entièrement en français, dédiée à l’exploration interactive de séquences ADN. Elle charge un fichier FASTA (y compris aligné ou compressé `.gz`), une séquence collée ou l’un des cinq génomes d’exemple embarqués (SARS-CoV-2, *E. coli*, φX174, phage λ, pUC19) ; les fichiers déposés sont conservés localement et ajoutés automatiquement à la liste de sélection.
+
+Huit onglets couvrent l’essentiel de l’analyse : composition en bases, GC % en fenêtres glissantes et GC skew ; transcription et traduction sur les six cadres avec choix du code génétique ; recherche d’ORFs et usage des codons (RSCU, GC1‑3, masse, pI) ; digestion par 40 enzymes de restriction avec gel virtuel et carte des sites en topologie linéaire ou circulaire ; recherche de motifs IUPAC ou regex avec jusqu’à 3 mésappariements ; export CSV, FASTA, PNG et rapport HTML. Les graphiques Plotly sont interactifs et les analyses se recalculent automatiquement à chaque chargement ou changement de réglage.
+
+Construite sur `Biostrings` et `seqinr`, avec `renv` pour la reproductibilité et une suite de tests `testthat` (12 fichiers) validée sur des génomes réels, l’application fonctionne hors ligne, sans compte ni accès réseau : `shiny::runApp()` depuis la racine du dépôt.
+
+> **À noter** : SeqScope est une **application Shiny**, pas un paquet R. Il n’y a donc pas de `install.packages("SeqScope")` : on installe ses dépendances, puis on lance l’application.
 
 ## Prérequis
 
-- R ≥ 4.3 (testé avec R 4.5.3)
-- Les packages du `renv.lock` : `Biostrings` (Bioconductor), `seqinr`, `shiny`, `bslib`,
-  `ggplot2`, `plotly`, `DT`, `dplyr`, `testthat`, `rentrez`, `rmarkdown`,
-  `shinycssloaders`, `scales`, `renv`
+- **R ≥ 4.3** (version verrouillée dans `renv.lock` : R 4.5.3, Bioconductor 3.22)
+- Un navigateur web récent (Chrome, Firefox…)
+- Sur Ubuntu/Debian, pour compiler certaines dépendances :
 
-## Installation
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y r-base r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev pandoc
+  ```
 
-Avec `renv` (recommandé) :
+## Installation rapide (depuis le terminal)
 
-```r
-install.packages("renv")
-renv::restore()   # depuis la racine du dépôt
+```bash
+git clone git@github.com:islem-bio/seqscope-app.git
+cd seqscope-app
+Rscript -e 'install.packages("renv")'
+Rscript -e 'renv::restore()'
 ```
 
-Sans `renv` :
+`renv::restore()` installe les **145 paquets** figés dans `renv.lock` (dont `Biostrings` via Bioconductor) dans `renv/library/`, ignoré par Git ; Internet est nécessaire une seule fois.
 
-```r
-install.packages(c("shiny", "bslib", "ggplot2", "plotly", "DT", "dplyr", "seqinr",
-                   "testthat", "rentrez", "rmarkdown", "shinycssloaders", "scales"))
-if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
-BiocManager::install("Biostrings")
+> **Terminal ou console R ?** Les lignes ci-dessus se collent dans le **terminal** (`bash`). Pour utiliser la console R, tapez `R`, puis au prompt `>` : `install.packages("renv")` et `renv::restore()`. Ne tapez jamais `install.packages(...)` directement dans bash.
+
+### Installation manuelle (sans `renv`)
+
+```bash
+Rscript -e 'install.packages(c("shiny", "bslib", "ggplot2", "plotly", "DT", "dplyr", "seqinr", "testthat", "rentrez", "rmarkdown", "shinycssloaders", "scales"))'
+Rscript -e 'if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager"); BiocManager::install("Biostrings")'
 ```
-
-Télécharger les cinq génomes d'exemple (Internet nécessaire, une seule fois) :
-
-```r
-source("data-raw/download_examples.R")
-```
-
-Les génomes sont déjà présents dans `data/examples/` dans ce dépôt.
 
 ## Lancement
 
-```r
-shiny::runApp()   # depuis la racine du dépôt
+Depuis la racine du dépôt :
+
+```bash
+Rscript -e 'shiny::runApp()'
 ```
 
-Les fichiers de `R/` sont chargés automatiquement par Shiny (≥ 1.5) : aucun `source()` manuel.
+Le terminal affiche `Listening on http://127.0.0.1:<port>` : ouvrez cette adresse dans votre navigateur. `Ctrl+C` arrête l’application.
+
+Pour l’ouverture automatique du navigateur, indiquez-le d’abord :
+
+```bash
+Rscript -e 'options(browser = "google-chrome"); shiny::runApp(launch.browser = TRUE)'
+```
+
+(ou `xdg-settings set default-web-browser google-chrome.desktop` une fois pour toutes). Sans navigateur par défaut, `launch.browser = TRUE` échoue avec `'browser' must be a non-empty character string`.
+
+Les fichiers de `R/` sont chargés automatiquement par Shiny (≥ 1.5) : aucun `source()` manuel. Les cinq génomes d’exemple sont **déjà présents** dans `data/examples/` ; `data-raw/download_examples.R` sert uniquement à les re-télécharger depuis NCBI.
 
 **Mode démo** : le bouton « Démo SARS-CoV-2 » de la barre latérale charge l'exemple et
 lance les analyses par défaut (ORFs, restriction, motifs) ; composition et traduction
@@ -120,6 +135,12 @@ Après cinq chargements successifs d'*E. coli*, la mémoire utilisée après `gc
 stable (163 Mo, aucune croissance).
 
 ## Vérification et tests
+
+```bash
+Rscript -e 'testthat::test_dir("tests/testthat")'
+```
+
+Ou depuis la console R :
 
 ```r
 testthat::test_dir("tests/testthat")
